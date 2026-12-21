@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>東京都 河川の水位・雨量</title>
+<style>
+body {
+  margin: 6px;
+  color: #202124;
+  font-family: sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+h3 {
+  margin: 0 0 2px;
+  font-size: 15px;
+}
+a {
+  color: #125ea8;
+}
+.credit {
+  margin: 0 0 2px;
+  font-size: 11px;
+}
+.observed {
+  margin: 0 0 6px;
+  color: #444;
+}
+fieldset {
+  margin: 0 0 6px;
+  padding: 3px 6px;
+  border: 1px solid #ccd3da;
+  border-radius: 3px;
+}
+legend {
+  padding: 0 3px;
+}
+.kinds label {
+  display: inline-block;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 4px 0;
+}
+button {
+  padding: 2px 8px;
+  font: inherit;
+}
+.status {
+  min-height: 1.4em;
+  color: #444;
+}
+.status.error {
+  color: #b00020;
+}
+.legend-block {
+  margin: 4px 0;
+}
+.legend-title {
+  font-weight: bold;
+}
+.legend-item {
+  display: inline-block;
+  margin-right: 7px;
+  white-space: nowrap;
+}
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 2px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #777;
+  vertical-align: -1px;
+}
+.count {
+  color: #666;
+}
+.source {
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px solid #ddd;
+  font-size: 11px;
+  color: #444;
+}
+.source p {
+  margin: 2px 0;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/gh/svgmap/svgmapjs@latest/svgMapLayerLib.js"></script>
+<script src="kasenSuibouCore.js"></script>
+<script src="kasenSuibou.js"></script>
+</head>
+<body>
+<h3>東京都 河川の水位・雨量</h3>
+<p class="credit">出典: <a href="https://www.kasen-suibo.metro.tokyo.lg.jp/" target="_blank" rel="noopener">東京都 水防災総合情報システム</a>（東京都建設局河川部）を加工して作成</p>
+<p class="observed">観測時刻: <span id="observedAt">-</span></p>
+
+<fieldset class="kinds">
+  <legend>表示する観測所</legend>
+  <div id="kindFilters"></div>
+</fieldset>
+
+<div class="actions">
+  <button id="reloadButton" type="button">再読込</button>
+  <label><input id="autoUpdateCheck" type="checkbox" checked autocomplete="off">10分ごとに自動更新</label>
+</div>
+<div id="status" class="status" role="status" aria-live="polite">読み込み待ち</div>
+
+<div id="legend"></div>
+
+<div class="source">
+  <p>提供元ページの観測所データを、地図表示用に色分け・加工して表示しています。この表示は東京都が作成したものではありません。（<a href="https://www.kasen-suibo.metro.tokyo.lg.jp/s/other/tsim0408g.html" target="_blank" rel="noopener">情報提供について</a>）</p>
+  <p>観測機器の点検・故障などで欠測や異常値が出ることがあります。避難などの判断は提供元や気象庁・区市町村の情報で確認してください。</p>
+</div>
+</body>
+</html>

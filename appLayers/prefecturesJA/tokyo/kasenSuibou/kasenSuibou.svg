@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="13890 -3590 110 45"
+     data-controller="kasenSuibou.html#exec=appearOnLayerLoad&amp;requiredHeight=420"
+     property="種別,観測所名,状態,観測所コード,区市町村コード,観測日時">
+  <globalCoordinateSystem srsName="http://purl.org/crs/84"
+                          transform="matrix(100,0,0,-100,0,0)"/>
+  <g id="stations"></g>
+</svg>
